@@ -31,7 +31,7 @@ Thier subdirectories:
 
 ## How to use
 
-``` cdfi <base-directory> <subdirectories/file1> <subdirectories/file2> ```
+``` cdfi <base-directories> <subdirectories/file1> <subdirectories/file2> ```
 
 *This project will be only implemented on **linux***
 
