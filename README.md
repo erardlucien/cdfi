@@ -1,0 +1,39 @@
+# Project's name: cdfi
+
+**cdfi** : **c**reate missing **d**irectories and **f**iles **i**mproved version
+
+## Description
+
+Create empty files with thier missing directories.
+
+## Programming language
+
+- ***C***
+
+## Tools
+
+- **Cmake**
+- **GCC**
+
+## Structure
+
+- `inc` for header's files
+- `src` for source's files
+
+Thier subdirectories:
+
+  - `asserts` for asserts-functions implementation
+  - `tests` for tests
+  - `app` actuals implementation
+
+    - `dir` for validation and creation of the directories.
+    - `files` for validation and creation of the files
+
+## How to use
+
+``` cdfi <base-directory> <subdirectories/file1> <subdirectories/file2> ```
+
+*This project will be only implemented on **linux***
+
+**Note:** This project is only for learn-purpose. There is already better alternative.
+
