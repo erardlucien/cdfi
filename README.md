@@ -35,5 +35,5 @@ Thier subdirectories:
 
 *This project will be only implemented on **linux***
 
-**Note:** This project is only for learn-purpose. There is already better alternative.
+**Note:** This project is only for learn-purpose. Better alternatives are already available.
 
