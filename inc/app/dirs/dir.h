@@ -4,7 +4,7 @@
 // project's header
 
 typedef enum {
-  DIR_SUCCESS = 0,
+  DIR_OK = 0,
   DIR_INVALID = -1,
   DIR_NULL_POINTER = -2,
   DIR_EXIST_ALREADY = -3,
