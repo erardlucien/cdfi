@@ -19,19 +19,15 @@ Create empty files with thier missing directories.
 
 - `inc` for header's files
 - `src` for source's files
-
-Thier subdirectories:
-
   - `asserts` for asserts-functions implementation
   - `tests` for tests
   - `app` actuals implementation
-
     - `dir` for validation and creation of the directories.
     - `files` for validation and creation of the files
 
 ## How to use
 
-``` cdfi <base-directories> <subdirectories/file1> <subdirectories/file2> ```
+``` cdfi < <base-directories> | <subdirectories/file1> > [<base-directories2> | <subdirectories/file2>] ```
 
 *This project will be only implemented on **linux***
 
