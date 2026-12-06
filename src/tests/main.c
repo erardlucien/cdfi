@@ -17,6 +17,7 @@ int main(void) {
                                      {validate_dir("/?m"), DIR_INVALID},
                                      {validate_dir("/.m"), DIR_OK}};
   assert_counter_t counter = {0, 0, 0};
+  printf("----Test for validate_dir-----\n");
   for (int i = 0; i < sizeof(assert_dir) / sizeof(assert_dir[i]); ++i) {
     assert_t res =
         ASSERT_EQ_DIR(assert_dir[i].actual, assert_dir[i].expected, i);
@@ -29,10 +30,39 @@ int main(void) {
       {validate_filename("+.txt"), FILE_INVALID},
       {validate_filename("."), FILE_INVALID},
       {validate_filename("Makefile"), FILE_OK}};
+  printf("----Test for validate_filename-----\n");
   for (int i = 0; i < sizeof(assert_dir) / sizeof(assert_dir[i]); ++i) {
     assert_t res =
         ASSERT_EQ_DIR(assert_dir[i].actual, assert_dir[i].expected, i);
     count_assert(&counter, res);
+  }
+
+  char *text = NULL;
+  int sep_i = 0;
+  assert_retriever_t assert_retriever[] = {
+      {&text, "m", "m/d/Makefile", DIR_OK, {1, DIR_OK}},
+      {&text, ".", ".", DIR_OK, {0, DIR_OK}},
+      {&text, NULL, "m.txt", DIR_INVALID, {0, DIR_SEP_NOT_FOUND}},
+      {&text, NULL, NULL, DIR_NULL_POINTER, {0, DIR_NULL_POINTER}}};
+  printf("----Test for retrieve_dir_part-----\n");
+  for (int i = 0; i < sizeof(assert_retriever) / sizeof(assert_retriever[0]);
+       ++i) {
+    assert_t res =
+        ASSERT_EQ_DIR(find_index_sep(&sep_i, assert_retriever[i].filepath),
+                      assert_retriever[i].assert_sep.expected, i);
+    count_assert(&counter, res);
+    res = ASSERT_EQ_INT_VAL(sep_i,
+                            assert_retriever[i].assert_sep.expected_sep_i, i);
+    count_assert(&counter, res);
+    res = ASSERT_EQ_DIR(retrieve_dir_part(assert_retriever[i].input,
+                                          assert_retriever[i].filepath, sep_i),
+                        assert_retriever[i].expected, i);
+    count_assert(&counter, res);
+    res = ASSERT_EQ_STR(text, "m", i);
+    count_assert(&counter, res);
+    if (text != NULL) {
+      free(text);
+    }
   }
 
   if (counter.fail_count == 0 && counter.err_count == 0) {

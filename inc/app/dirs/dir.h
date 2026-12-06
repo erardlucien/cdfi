@@ -14,10 +14,12 @@ typedef enum {
   DIR_NULL_POINTER = -2,
   DIR_EXIST_ALREADY = -3,
   DIR_UNKNOW_ERROR = -4,
+  DIR_SEP_NOT_FOUND = -5,
 } dir_state_t;
 
 dir_state_t validate_dir(const char *dirpath);
 dir_state_t create_dir(const char *dirpath);
 dir_state_t extract_dirpath(char *dirpath, const char *filepath);
-dir_state_t retrieve_dir_part(char *part, char *copy_dirpath);
+dir_state_t find_index_sep(int *pindex, const char *filepath);
+dir_state_t retrieve_dir_part(char **part, const char *dirpath, int sep_i);
 #endif // !DIR_H_

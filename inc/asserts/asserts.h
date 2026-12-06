@@ -35,6 +35,19 @@ typedef struct {
   file_state_t axpected;
 } assert_f_state_t;
 
+typedef struct {
+  int expected_sep_i;
+  dir_state_t expected;
+} assert_sep_t;
+
+typedef struct {
+  char **input;
+  const char *expected_part;
+  const char *filepath;
+  dir_state_t expected;
+  assert_sep_t assert_sep;
+} assert_retriever_t;
+
 #define ASSERT_EQ_DIR(actual, expected, index)                                 \
   assert_eq_dir(((actual) == (expected)), actual, expected, __LINE__, index)
 
@@ -46,5 +59,16 @@ extern assert_t assert_eq_dir(bool expression, dir_state_t actual,
 
 extern assert_t assert_eq_file(bool expression, file_state_t actual,
                                file_state_t expected, int line, int index);
+
+#define ASSERT_EQ_STR(actual, expected, index)                                 \
+  assert_eq_str(actual, expected, __LINE__, index)
+
+extern assert_t assert_eq_str(char *actual, char *expected, int line,
+                              int index);
+#define ASSERT_EQ_INT_VAL(actual, expected, index)                             \
+  assert_eq_ival(actual, expected, __LINE__, index)
+
+extern assert_t assert_eq_ival(int actual, int expected, int line, int index);
+
 extern void count_assert(assert_counter_t *pcounter, assert_t res);
 #endif // !MY_ASSERT_H_
