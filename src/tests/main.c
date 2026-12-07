@@ -43,6 +43,7 @@ int main(void) {
   int sep_i = 0;
   assert_retriever_t assert_retriever[] = {
       {&text, "m", "m/d/Makefile", DIR_OK, {1, DIR_OK}},
+      {&text, "m/d", "m/d/Makefile", DIR_OK, {3, DIR_OK}},
       {&text, ".", ".", DIR_OK, {0, DIR_OK}},
       {&text, NULL, "m.txt", DIR_INVALID, {0, DIR_SEP_NOT_FOUND}},
       {&text, NULL, NULL, DIR_NULL_POINTER, {0, DIR_NULL_POINTER}}};
@@ -81,9 +82,10 @@ int main(void) {
   if (counter.fail_count == 0 && counter.err_count == 0) {
     printf("%s All passed!%s\n", SUCCESS_CLR, RESET_CLR);
   }
-  printf("Passed: %s%d%s, Failure: %s%d%s, Error: %s%d%s\n", SUCCESS_CLR,
-         counter.succ_count, RESET_CLR, FAILURE_CLR, counter.fail_count,
-         RESET_CLR, ERROR_CLR, counter.err_count, RESET_CLR);
+  printf("Passed: %s%d %s %s, Failure: %s%d %s %s, Error: %s%d %s %s\n",
+         SUCCESS_CLR, counter.succ_count, CHECK_MARK, RESET_CLR, FAILURE_CLR,
+         counter.fail_count, CROSS_MARK, RESET_CLR, ERROR_CLR,
+         counter.err_count, WARNING_SYM, RESET_CLR);
   if (counter.fail_count > 0 || counter.err_count > 0) {
     return EXIT_FAILURE;
   }

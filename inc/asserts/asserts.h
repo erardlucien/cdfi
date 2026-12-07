@@ -10,6 +10,9 @@
 #define FAILURE_CLR "\033[38;5;196m"
 #define ERROR_CLR "\033[38;5;226m"
 #define RESET_CLR "\033[0m"
+#define CHECK_MARK "\xE2\x9C\x94"
+#define CROSS_MARK "\xE2\x9C\x96"
+#define WARNING_SYM "\xE2\x9A\xA0"
 
 typedef enum {
   ASSERT_OK = 0,
