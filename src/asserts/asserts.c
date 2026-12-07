@@ -44,7 +44,13 @@ assert_t assert_eq_file(bool expression, file_state_t actual,
 }
 
 assert_t assert_eq_str(char *actual, char *expected, int line, int index) {
-  if (actual == NULL || expected == NULL) {
+  if (actual == NULL && expected == actual) {
+    printf("%s[PASSED]: Null-Pointer-Comparison at line %d, index: %d%s\n",
+           SUCCESS_CLR, line, index, RESET_CLR);
+    return ASSERT_OK;
+  }
+
+  if ((actual == NULL || expected == NULL) && actual != expected) {
     printf("%s[ERROR]: Null-Pointer at line %d, index: %d%s\n", ERROR_CLR, line,
            index, RESET_CLR);
     return ASSERT_NULL_PTR;

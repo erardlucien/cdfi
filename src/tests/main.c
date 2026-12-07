@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 // project's header
 #include "app/dirs/dir.h"
 #include "app/files/file.h"
@@ -38,6 +39,7 @@ int main(void) {
   }
 
   char *text = NULL;
+  char *expected_text = NULL;
   int sep_i = 0;
   assert_retriever_t assert_retriever[] = {
       {&text, "m", "m/d/Makefile", DIR_OK, {1, DIR_OK}},
@@ -58,11 +60,22 @@ int main(void) {
                                           assert_retriever[i].filepath, sep_i),
                         assert_retriever[i].expected, i);
     count_assert(&counter, res);
-    res = ASSERT_EQ_STR(text, "m", i);
+    if (assert_retriever[i].expected_part != NULL) {
+      expected_text = (char *)malloc(
+          sizeof(char) * (strlen(assert_retriever[i].expected_part) + 1));
+      snprintf(expected_text, strlen(assert_retriever[i].expected_part) + 1,
+               "%s", assert_retriever[i].expected_part);
+    }
+    res = ASSERT_EQ_STR(text, expected_text, i);
     count_assert(&counter, res);
     if (text != NULL) {
       free(text);
     }
+    if (expected_text != NULL) {
+      free(expected_text);
+    }
+    text = NULL;
+    expected_text = NULL;
   }
 
   if (counter.fail_count == 0 && counter.err_count == 0) {
