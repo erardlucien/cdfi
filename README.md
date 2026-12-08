@@ -27,7 +27,7 @@ Create empty files with thier missing directories.
 
 ## How to use
 
-``` cdfi < <base-directories> | <subdirectories/file1> > [<base-directories2> | <subdirectories/file2>] ```
+``` cdfi < <base-directories> | <subdirectories/file1> | <base-directories> <subdirectories/file1> > [<base-directories2> | <subdirectories/file2>] ```
 
 *This project will be only implemented on **linux***
 
