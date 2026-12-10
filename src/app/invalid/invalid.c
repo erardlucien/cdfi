@@ -6,7 +6,7 @@
 // project's header
 #include "app/dirs/dir.h"
 #include "app/files/file.h"
-#include "invalid/invalid.h"
+#include "app/invalid/invalid.h"
 
 void count_invalid(invalid_t *invalid, int argc, const char **argv) {
   if (argc == 0 || argv == NULL) {
