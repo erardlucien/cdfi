@@ -14,19 +14,27 @@ void count_invalid(invalid_t *invalid, int argc, const char **argv) {
   }
   for (int i = 0; i < argc; ++i) {
     char *filename = NULL;
+    char *dirpath = NULL;
     if (extract_filename(&filename, argv[i]) == FILE_NULL_POINTER) {
       invalid->counter = INVALID_COUNT;
       return;
     }
-    if (validate_dir(argv[i]) == DIR_INVALID && filename != NULL &&
-        validate_filename(filename) == FILE_INVALID) {
+    if (extract_dirpath(dirpath, argv[i]) == DIR_NULL_POINTER) {
+      invalid->counter = INVALID_COUNT;
+      free(filename);
+      return;
+    }
+
+    if (validate_dir(dirpath) == DIR_INVALID && filename != NULL) {
       ++invalid->counter;
-    } else if (validate_dir(argv[i]) == DIR_INVALID) {
+    } else if (filename == NULL && validate_dir(dirpath) == DIR_INVALID) {
       ++invalid->counter;
-    } else if (validate_filename(filename) == FILE_INVALID) {
+    } else if (dirpath == NULL && validate_filename(filename) == FILE_INVALID) {
       ++invalid->counter;
     }
+
     free(filename);
+    free(dirpath);
   }
 }
 
