@@ -14,5 +14,5 @@ typedef enum {
 
 file_state_t create_file(const char *filepath);
 file_state_t validate_filename(const char *filename);
-file_state_t extract_filename(char *filename, const char *filepath);
+file_state_t extract_filename(char **filename, const char *filepath);
 #endif // !FILE_H_

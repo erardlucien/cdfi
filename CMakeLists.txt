@@ -9,7 +9,7 @@ add_subdirectory(src)
 
 target_include_directories(${PROJECT_NAME} PRIVATE inc)
 target_include_directories(${PROJECT_NAME}-test PRIVATE inc)
-target_link_libraries(${PROJECT_NAME}-test PRIVATE dirs files asserts)
+target_link_libraries(${PROJECT_NAME}-test PRIVATE dirs files invalid asserts)
 target_compile_features(${PROJECT_NAME} PRIVATE c_std_17)
 add_custom_target(run_test
     COMMAND "${CMAKE_BINARY_DIR}/bin/${PROJECT_NAME}-test"
