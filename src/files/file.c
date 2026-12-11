@@ -1,6 +1,6 @@
 // standart library
 // project's header
-#include "app/files/file.h"
+#include "files/file.h"
 
 file_state_t create_file(const char *filepath) { return FILE_OK; }
 

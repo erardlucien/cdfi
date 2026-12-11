@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 // project's header
-#include "app/files/file.h"
 #include "asserts/asserts.h"
+#include "files/file.h"
 
 assert_t assert_eq_dir(bool expression, dir_state_t actual,
                        dir_state_t expected, int line, int index) {

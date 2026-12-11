@@ -4,9 +4,9 @@
 #include <stdlib.h>
 #include <string.h>
 // project's header
-#include "app/dirs/dir.h"
-#include "app/files/file.h"
 #include "asserts/asserts.h"
+#include "dirs/dir.h"
+#include "files/file.h"
 
 int main(void) {
   assert_dir_state_t assert_dir[] = {{validate_dir("?"), DIR_INVALID},

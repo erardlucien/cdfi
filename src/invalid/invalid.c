@@ -4,9 +4,9 @@
 #include <stdlib.h>
 #include <string.h>
 // project's header
-#include "app/dirs/dir.h"
-#include "app/files/file.h"
-#include "app/invalid/invalid.h"
+#include "dirs/dir.h"
+#include "files/file.h"
+#include "invalid/invalid.h"
 
 void count_invalid(invalid_t *invalid, int argc, const char **argv) {
   if (argc == 0 || argv == NULL) {

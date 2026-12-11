@@ -3,8 +3,8 @@
 // standart library
 #include <stdbool.h>
 // project's header
-#include "app/dirs/dir.h"
-#include "app/files/file.h"
+#include "dirs/dir.h"
+#include "files/file.h"
 
 #define SUCCESS_CLR "\033[38;5;46m"
 #define FAILURE_CLR "\033[38;5;196m"

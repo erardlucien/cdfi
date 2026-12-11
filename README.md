@@ -21,10 +21,10 @@ Create empty files with thier missing directories.
 - `src` for source's files
   - `asserts` for asserts-functions implementation
   - `tests` for tests
-  - `app` actuals implementation
-    - `dir` for validation and creation of the directories
-    - `files` for validation and creation of the files
-    - `invalid` for all non-valid dirpaths and filepaths
+  - `app` for the main-file
+  - `dir` for validation and creation of the directories
+  - `files` for validation and creation of the files
+  - `invalid` for all non-valid dirpaths and filepaths
 
 ## How to use
 
