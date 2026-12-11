@@ -12,7 +12,7 @@ typedef enum {
   FILE_NULL_POINTER = -3,
 } file_state_t;
 
-file_state_t create_file(const char *filepath);
-file_state_t validate_filename(const char *filename);
-file_state_t extract_filename(char **filename, const char *filepath);
+extern file_state_t create_file(const char *filepath);
+extern file_state_t validate_filename(const char *filename);
+extern file_state_t extract_filename(char **filename, const char *filepath);
 #endif // !FILE_H_

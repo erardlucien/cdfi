@@ -3,93 +3,39 @@
 #include <string.h>
 // project's header
 #include "asserts/asserts.h"
-#include "files/file.h"
 
-assert_t assert_eq_dir(bool expression, dir_state_t actual,
-                       dir_state_t expected, int line, int index) {
-
-  if (expression) {
-    printf("%s[PASSED]: %d == %d at line %d, index: %d%s\n", SUCCESS_CLR,
-           actual, expected, line, index, RESET_CLR);
-    return ASSERT_OK;
-  }
-
-  printf("%s[FAILURE]: expected: %d, but got: %d at line %d, index: %d%s\n",
-         FAILURE_CLR, expected, actual, line, index, RESET_CLR);
-  return ASSERT_FAILURE;
-  /***************************************************************************
-    printf("%s[ERROR]: %s == %s at line %d%s\n", ERROR_CLR, actual, expected,
-           line, RESET_CLR);
-    return ASSERT_UNKNOWN_ERR;
-  *****************************************************************************/
-}
-
-assert_t assert_eq_file(bool expression, file_state_t actual,
-                        file_state_t expected, int line, int index) {
-
-  if (expression) {
-    printf("%s[PASSED]: %d == %d at line %d, index: %d%s\n", SUCCESS_CLR,
-           actual, expected, line, index, RESET_CLR);
-    return ASSERT_OK;
-  }
-
-  printf("%s[FAILURE]: expected: %d, but got: %d at line %d, index: %d%s\n",
-         FAILURE_CLR, expected, actual, line, index, RESET_CLR);
-  return ASSERT_FAILURE;
-  /***************************************************************************
-    printf("%s[ERROR]: %s == %s at line %d%s\n", ERROR_CLR, actual, expected,
-           line, RESET_CLR);
-    return ASSERT_UNKNOWN_ERR;
-  *****************************************************************************/
-}
-
-assert_t assert_eq_str(char *actual, char *expected, int line, int index) {
-  if (actual == NULL && expected == actual) {
-    printf("%s[PASSED]: Null-Pointer-Comparison at line %d, index: %d%s\n",
-           SUCCESS_CLR, line, index, RESET_CLR);
-    return ASSERT_OK;
-  }
-
-  if ((actual == NULL || expected == NULL) && actual != expected) {
-    printf("%s[ERROR]: Null-Pointer at line %d, index: %d%s\n", ERROR_CLR, line,
-           index, RESET_CLR);
+assert_t assert_eq_int(int actual, int expected, char *fname, int line) {
+  if (strncmp(fname, "NULL", strlen(fname) + 1) == 0) {
+    fprintf(stderr,
+            "%sNull-Pointer in %s at line %d, tested function: %s %s%s\n",
+            ERROR_CLR, STRINGIFY(fname), line, fname, WARNING_SYM, RESET_CLR);
     return ASSERT_NULL_PTR;
   }
-  if (strncmp(actual, expected, strlen(actual) + 1) == 0) {
 
-    printf("%s[PASSED]: %s == %s at line %d, index: %d%s\n", SUCCESS_CLR,
-           actual, expected, line, index, RESET_CLR);
-    return ASSERT_OK;
+  if (actual != expected) {
+    fprintf(stderr,
+            "%s %s: %d, but %s: %d at line %d, tested function: %s %s%s\n",
+            FAILURE_CLR, STRINGIFY(actual), actual, STRINGIFY(expected),
+            expected, line, fname, CROSS_MARK, RESET_CLR);
+    return ASSERT_FAILURE;
   }
 
-  printf("%s[FAILURE]: expected: %s, but got: %s at line %d, index: %d%s\n",
-         FAILURE_CLR, expected, actual, line, index, RESET_CLR);
-  return ASSERT_FAILURE;
+  return ASSERT_OK;
 }
 
-assert_t assert_eq_ival(int actual, int expected, int line, int index) {
+assert_t assert_eq_str(char *actual, char *expected, int line) {
+
   if (actual == expected) {
-
-    printf("%s[PASSED]: %d == %d at line %d, index: %d%s\n", SUCCESS_CLR,
-           actual, expected, line, index, RESET_CLR);
     return ASSERT_OK;
   }
 
-  printf("%s[FAILURE]: expected: %d, but got: %d at line %d, index: %d%s\n",
-         FAILURE_CLR, expected, actual, line, index, RESET_CLR);
-  return ASSERT_FAILURE;
-}
-
-void count_assert(assert_counter_t *pcounter, assert_t res) {
-  switch (res) {
-  case ASSERT_OK:
-    ++pcounter->succ_count;
-    break;
-  case ASSERT_FAILURE:
-    ++pcounter->fail_count;
-    break;
-  default:
-    ++pcounter->err_count;
-    break;
+  if ((actual != NULL && expected != NULL) &&
+      strncmp(actual, expected, strlen(actual) + 1) == 0) {
+    return ASSERT_OK;
   }
+
+  fprintf(stderr, "%s %s: %s, but %s: %s at line %d, %s%s\n", FAILURE_CLR,
+          STRINGIFY(actual), actual, STRINGIFY(expected), expected, line,
+          CROSS_MARK, RESET_CLR);
+  return ASSERT_FAILURE;
 }

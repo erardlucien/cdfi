@@ -1,10 +1,5 @@
 #ifndef MY_ASSERT_H_
 #define MY_ASSERT_H_
-// standart library
-#include <stdbool.h>
-// project's header
-#include "dirs/dir.h"
-#include "files/file.h"
 
 #define SUCCESS_CLR "\033[38;5;46m"
 #define FAILURE_CLR "\033[38;5;196m"
@@ -22,56 +17,20 @@ typedef enum {
   ASSERT_ERR = -5,
 } assert_t;
 
-typedef struct {
-  int err_count;
-  int fail_count;
-  int succ_count;
-} assert_counter_t;
+typedef void (*fptr)(void);
 
-typedef struct {
-  dir_state_t actual;
-  dir_state_t expected;
-} assert_dir_state_t;
+#define STRINGIFY(val) #val
+#define DSTRINGIFY(val) STRINGIFY((val))
 
-typedef struct {
-  file_state_t actual;
-  file_state_t axpected;
-} assert_f_state_t;
+#define ASSERT_EQ_INT(actual, expected, fn)                                    \
+  assert_eq_int((int)(actual), (int)(expected), (fn == NULL ? "NULL" : #fn),   \
+                __LINE__)
 
-typedef struct {
-  int expected_sep_i;
-  dir_state_t expected;
-} assert_sep_t;
+assert_t assert_eq_int(int actual, int expected, char *fname, int line);
 
-typedef struct {
-  char **input;
-  const char *expected_part;
-  const char *filepath;
-  dir_state_t expected;
-  assert_sep_t assert_sep;
-} assert_retriever_t;
+#define ASSERT_EQ_STR(actual, expected)                                        \
+  assert_eq_str((char *)(actual), (char *)(expected), __LINE__)
 
-#define ASSERT_EQ_DIR(actual, expected, index)                                 \
-  assert_eq_dir(((actual) == (expected)), actual, expected, __LINE__, index)
+assert_t assert_eq_str(char *actual, char *expected, int line);
 
-extern assert_t assert_eq_dir(bool expression, dir_state_t actual,
-                              dir_state_t expected, int line, int index);
-
-#define ASSERT_EQ_FILE(actual, expected, index)                                \
-  assert_eq_file(((actual) == (expected)), actual, expected, __LINE__, index)
-
-extern assert_t assert_eq_file(bool expression, file_state_t actual,
-                               file_state_t expected, int line, int index);
-
-#define ASSERT_EQ_STR(actual, expected, index)                                 \
-  assert_eq_str(actual, expected, __LINE__, index)
-
-extern assert_t assert_eq_str(char *actual, char *expected, int line,
-                              int index);
-#define ASSERT_EQ_INT_VAL(actual, expected, index)                             \
-  assert_eq_ival(actual, expected, __LINE__, index)
-
-extern assert_t assert_eq_ival(int actual, int expected, int line, int index);
-
-extern void count_assert(assert_counter_t *pcounter, assert_t res);
 #endif // !MY_ASSERT_H_

@@ -9,7 +9,7 @@
 #include "invalid/invalid.h"
 
 void count_invalid(invalid_t *invalid, int argc, const char **argv) {
-  if (argc == 0 || argv == NULL) {
+  if (argc == 0 || argv == NULL || invalid == NULL) {
     return;
   }
   for (int i = 0; i < argc; ++i) {
@@ -39,6 +39,9 @@ void count_invalid(invalid_t *invalid, int argc, const char **argv) {
 }
 
 void allocate_invalid(invalid_t *invalid) {
+  if (invalid == NULL) {
+    return;
+  }
   if (invalid->counter > 0) {
     invalid->invalid_paths = (char **)malloc(sizeof(char *) * invalid->counter);
   }
@@ -58,7 +61,7 @@ void insert_invalid(invalid_t *invalid, const char *invalid_path) {
 }
 
 void free_invalid(invalid_t *invalid) {
-  if (invalid->counter <= 0) {
+  if (invalid == NULL || invalid->counter <= 0) {
     return;
   }
   for (int i = 0; i < invalid->counter; ++i) {
