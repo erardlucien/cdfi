@@ -8,7 +8,8 @@ tst_assert_t assert_eq_int(int *actual, int *expected, char *fname,
                            size_t index, int line) {
   if (strncmp(fname, "NULL", strlen(fname) + 1) == 0) {
     fprintf(stderr,
-            "%sNull-Pointer in %s at line %d, at index: %zu, tested function: "
+            "%s[ERROR] Null-Pointer in %s at line %d, at index: %zu, tested "
+            "function: "
             "%s %s%s\n",
             ERROR_CLR, STRINGIFY(fname), line, index, fname, WARNING_SYM,
             RESET_CLR);
@@ -26,7 +27,8 @@ tst_assert_t assert_eq_int(int *actual, int *expected, char *fname,
 
   if (*actual != *expected) {
     fprintf(stderr,
-            "%s %s: %d, but %s: %d at line %d, at index: %zu, tested function: "
+            "%s[FAILURE] %s: %d, but %s: %d at line %d, at index: %zu, tested "
+            "function: "
             "%s %s%s\n",
             FAILURE_CLR, STRINGIFY(actual), *actual, STRINGIFY(expected),
             *expected, line, index, fname, CROSS_MARK, RESET_CLR);
@@ -57,7 +59,8 @@ tst_assert_t assert_eq_str(char *actual, char *expected, size_t index,
     return TST_ASSERT_ERR;
   }
 
-  fprintf(stderr, "%s %s: %s, but %s: %s at line %d, at index: %zu,%s%s\n",
+  fprintf(stderr,
+          "%s[FAILURE] %s: %s, but %s: %s at line %d, at index: %zu,%s%s\n",
           FAILURE_CLR, STRINGIFY(actual), actual, STRINGIFY(expected), expected,
           line, index, CROSS_MARK, RESET_CLR);
   return TST_ASSERT_FAILURE;

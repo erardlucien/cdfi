@@ -48,8 +48,8 @@ assert_t assert_eq_str(char *actual, char *expected, int line) {
     return ASSERT_ERR;
   }
 
-  fprintf(stderr, "%s %s: %s, but %s: %s at line %d, %s%s\n", FAILURE_CLR,
-          STRINGIFY(actual), actual, STRINGIFY(expected), expected, line,
-          CROSS_MARK, RESET_CLR);
+  fprintf(stderr, "%s[FAILURE] %s: %s, but %s: %s at line %d, %s%s\n",
+          FAILURE_CLR, STRINGIFY(actual), actual, STRINGIFY(expected), expected,
+          line, CROSS_MARK, RESET_CLR);
   return ASSERT_FAILURE;
 }
