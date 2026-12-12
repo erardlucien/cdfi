@@ -37,8 +37,8 @@ typedef void (*fptr)(void);
 tst_assert_t assert_eq_int(int *actual, int *expected, char *fname,
                            size_t index, int line);
 
-#define TST_ASSERT_EQ_STR(actual, expected)                                    \
-  assert_eq_str((char *)(actual), (char *)(expected), __LINE__tst_)
+#define TST_ASSERT_EQ_STR(actual, expected, index)                             \
+  assert_eq_str((char *)(actual), (char *)(expected), index, __LINE__)
 
 tst_assert_t assert_eq_str(char *actual, char *expected, size_t index,
                            int line);

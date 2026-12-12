@@ -19,7 +19,7 @@ typedef enum {
 
 extern dir_state_t validate_dir(const char *dirpath);
 extern dir_state_t create_dir(const char *dirpath);
-extern dir_state_t extract_dirpath(char *dirpath, const char *filepath);
+extern dir_state_t extract_dirpath(char **dirpath, const char *filepath);
 extern dir_state_t find_index_sep(int *pindex, const char *filepath);
 extern dir_state_t retrieve_dir_part(char **part, const char *dirpath,
                                      int sep_i);

@@ -5,6 +5,8 @@
 #include <stdlib.h>
 #include <string.h>
 // project's header
+#include "dirs/dir.h"
+#include "files/file.h"
 #include "invalid/invalid.h"
 #include "tests/test_asserts.h"
 
@@ -21,7 +23,12 @@ typedef struct {
   list_container_t container;
 } assert_invalid_t;
 
-#define VA_ARGS_TO_LIST(...)                                                   \
+typedef struct {
+  dir_state_t actual;
+  dir_state_t expected;
+} assert_dir_t;
+
+#define VA_ARGS_TO_CLIST(...)                                                  \
   (const char *[]) { __VA_ARGS__, NULL }
 
 #define COUNT_LIST_ITEM(...)                                                   \
@@ -29,8 +36,11 @@ typedef struct {
 
 #define REGISTER_LIST(...)                                                     \
   (list_container_t) {                                                         \
-    VA_ARGS_TO_LIST(__VA_ARGS__), COUNT_LIST_ITEM(__VA_ARGS__)                 \
+    VA_ARGS_TO_CLIST(__VA_ARGS__), COUNT_LIST_ITEM(__VA_ARGS__)                \
   }
+
+#define VA_ARGS_TO_LIST(...)                                                   \
+  (char *[]) { __VA_ARGS__, NULL }
 
 #define LEN(list) (sizeof(list) / sizeof(list[0]))
 
@@ -41,9 +51,9 @@ int main(void) {
        {NULL, 0},
        REGISTER_LIST("main", "main.c", "man.txt", "/home/dummy",
                      "scripts/main.js", "docs/intro")},
-      {{NULL, 0}, {NULL, 1}, REGISTER_LIST("+")},
+      {{NULL, 0}, {VA_ARGS_TO_LIST("+"), 1}, REGISTER_LIST("+")},
       {{NULL, 0},
-       {NULL, 2},
+       {VA_ARGS_TO_LIST("~", ".m"), 2},
        REGISTER_LIST("", "duplicate/src", "main.js", "docs/intro", "~",
                      "tutorial/index.html", ".m")}};
 
@@ -56,6 +66,56 @@ int main(void) {
                             &(invalid_list[i].expected.counter), count_invalid,
                             i);
     count_assert(&counter, res);
+  }
+
+  for (size_t i = 0; i < LEN(invalid_list); ++i) {
+    allocate_invalid(&(invalid_list[i].actual));
+    for (int j = 0; j < invalid_list[i].container.len; ++j) {
+      char *dirpath = NULL;
+      char *filename = NULL;
+      extract_dirpath(&dirpath, invalid_list[i].container.list[j]);
+      extract_filename(&filename, invalid_list[i].container.list[j]);
+      if ((dirpath != NULL || filename != NULL) &&
+          invalid_list[i].container.list[j] != NULL) {
+        if (dirpath == NULL && validate_filename(filename) == FILE_INVALID) {
+          insert_invalid(&(invalid_list[i].actual),
+                         invalid_list[i].container.list[j]);
+        } else if (filename == NULL && validate_dir(dirpath)) {
+          insert_invalid(&(invalid_list[i].actual),
+                         invalid_list[i].container.list[j]);
+        } else if (validate_dir(dirpath) == DIR_INVALID &&
+                   validate_filename(filename) == FILE_INVALID) {
+          insert_invalid(&(invalid_list[i].actual),
+                         invalid_list[i].container.list[j]);
+        }
+      }
+      if (dirpath != NULL) {
+        free(dirpath);
+      }
+      if (filename != NULL) {
+        free(filename);
+      }
+    }
+  }
+
+  for (size_t i = 0; i < LEN(invalid_list); ++i) {
+    if (invalid_list[i].actual.invalid_paths == NULL) {
+      res = TST_ASSERT_EQ_STR(invalid_list[i].actual.invalid_paths,
+                              invalid_list[i].expected.invalid_paths, i);
+      count_assert(&counter, res);
+    } else {
+      for (int j = 0; j < invalid_list[i].expected.counter; ++j) {
+        char *actual = invalid_list[i].actual.invalid_paths == NULL
+                           ? NULL
+                           : invalid_list[i].actual.invalid_paths[j];
+        res = TST_ASSERT_EQ_STR(actual,
+                                invalid_list[i].expected.invalid_paths[j], i);
+        count_assert(&counter, res);
+      }
+      if (invalid_list[i].actual.invalid_paths != NULL) {
+        free_invalid(&(invalid_list[i].actual));
+      }
+    }
   }
 
   if (counter.fail_count == 0 && counter.err_count == 0) {

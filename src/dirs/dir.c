@@ -6,7 +6,7 @@ dir_state_t validate_dir(const char *dirpath) { return DIR_OK; }
 
 dir_state_t create_dir(const char *dpath) { return DIR_OK; }
 
-dir_state_t extract_dirpath(char *dirpath, const char *filepath) {
+dir_state_t extract_dirpath(char **dirpath, const char *filepath) {
   return DIR_OK;
 }
 

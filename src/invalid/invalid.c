@@ -19,7 +19,7 @@ void count_invalid(invalid_t *invalid, int argc, const char **argv) {
       invalid->counter = INVALID_COUNT;
       return;
     }
-    if (extract_dirpath(dirpath, argv[i]) == DIR_NULL_POINTER) {
+    if (extract_dirpath(&dirpath, argv[i]) == DIR_NULL_POINTER) {
       invalid->counter = INVALID_COUNT;
       free(filename);
       return;
@@ -48,6 +48,9 @@ void allocate_invalid(invalid_t *invalid) {
 }
 
 void insert_invalid(invalid_t *invalid, const char *invalid_path) {
+  if (invalid_path == NULL) {
+    return;
+  }
   int i = 0;
   while (i < invalid->counter && invalid->invalid_paths[i] != NULL) {
     ++i;
@@ -68,6 +71,7 @@ void free_invalid(invalid_t *invalid) {
     free(invalid->invalid_paths[i]);
   }
   free(invalid->invalid_paths);
+  invalid->invalid_paths = NULL;
 }
 
 // EOF
