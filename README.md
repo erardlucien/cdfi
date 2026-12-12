@@ -22,7 +22,7 @@ Create empty files with thier missing directories.
   - `asserts` for asserts-functions implementation
   - `tests` for tests
   - `app` for the main-file
-  - `dir` for validation and creation of the directories
+  - `dirs` for validation and creation of the directories
   - `files` for validation and creation of the files
   - `invalid` for all non-valid dirpaths and filepaths
 
