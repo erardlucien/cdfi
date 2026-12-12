@@ -52,8 +52,9 @@ int main(void) {
   for (size_t i = 0; i < LEN(invalid_list); ++i) {
     count_invalid(&(invalid_list[i].actual), invalid_list[i].container.len,
                   invalid_list[i].container.list);
-    res = TST_ASSERT_EQ_INT(invalid_list[i].actual.counter,
-                            invalid_list[i].expected.counter, count_invalid, i);
+    res = TST_ASSERT_EQ_INT(&(invalid_list[i].actual.counter),
+                            &(invalid_list[i].expected.counter), count_invalid,
+                            i);
     count_assert(&counter, res);
   }
 

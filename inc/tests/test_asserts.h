@@ -31,11 +31,11 @@ typedef void (*fptr)(void);
 #define DSTRINGIFY(val) STRINGIFY((val))
 
 #define TST_ASSERT_EQ_INT(actual, expected, fn, index)                         \
-  assert_eq_int((int)(actual), (int)(expected), (fn == NULL ? "NULL" : #fn),   \
-                (index), __LINE__)
+  assert_eq_int((int *)(actual), (int *)(expected),                            \
+                (fn == NULL ? "NULL" : #fn), (index), __LINE__)
 
-tst_assert_t assert_eq_int(int actual, int expected, char *fname, size_t index,
-                           int line);
+tst_assert_t assert_eq_int(int *actual, int *expected, char *fname,
+                           size_t index, int line);
 
 #define TST_ASSERT_EQ_STR(actual, expected)                                    \
   assert_eq_str((char *)(actual), (char *)(expected), __LINE__tst_)

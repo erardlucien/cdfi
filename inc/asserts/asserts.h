@@ -23,10 +23,10 @@ typedef void (*fptr)(void);
 #define DSTRINGIFY(val) STRINGIFY((val))
 
 #define ASSERT_EQ_INT(actual, expected, fn)                                    \
-  assert_eq_int((int)(actual), (int)(expected), (fn == NULL ? "NULL" : #fn),   \
-                __LINE__)
+  assert_eq_int((int *)(actual), (int *)(expected),                            \
+                (fn == NULL ? "NULL" : #fn), __LINE__)
 
-assert_t assert_eq_int(int actual, int expected, char *fname, int line);
+assert_t assert_eq_int(int *actual, int *expected, char *fname, int line);
 
 #define ASSERT_EQ_STR(actual, expected)                                        \
   assert_eq_str((char *)(actual), (char *)(expected), __LINE__)
