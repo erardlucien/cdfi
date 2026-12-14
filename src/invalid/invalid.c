@@ -16,11 +16,11 @@ invalid_state_t count_invalid(invalid_t *invalid, int argc, const char **argv) {
     char *filename = NULL;
     char *dirpath = NULL;
     if (extract_filename(&filename, argv[i]) == FILE_NULL_POINTER) {
-      invalid->counter = INVALID_COUNT;
+      invalid->counter = 0;
       return INVALID_COUNT;
     }
     if (extract_dirpath(&dirpath, argv[i]) == DIR_NULL_POINTER) {
-      invalid->counter = INVALID_COUNT;
+      invalid->counter = 0;
       free(filename);
       return INVALID_COUNT;
     }
