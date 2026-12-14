@@ -123,12 +123,15 @@ void count_assert(assert_counter_t *pcounter, tst_assert_t res) {
   switch (res) {
   case TST_ASSERT_OK:
     ++pcounter->succ_count;
+    ++pcounter->test_count;
     break;
   case TST_ASSERT_FAILURE:
     ++pcounter->fail_count;
+    ++pcounter->test_count;
     break;
   default:
     ++pcounter->err_count;
+    ++pcounter->test_count;
     break;
   }
 }

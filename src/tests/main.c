@@ -124,8 +124,10 @@ int main(void) {
 
   for (size_t i = 0; i < LEN(invalid_list); ++i) {
     if (invalid_list[i].actual.invalid_paths == NULL) {
-      res = TST_ASSERT_EQ_STR(invalid_list[i].actual.invalid_paths,
-                              invalid_list[i].expected.invalid_paths, i);
+      res = TST_ASSERT_EQ_STR(
+          invalid_list[i].actual.invalid_paths,
+          invalid_list[i].expected.invalid_paths != NULL ? "NOT EMPTY" : NULL,
+          i);
       count_assert(&counter, res);
     } else {
       for (int j = 0; j < invalid_list[i].expected.counter; ++j) {
@@ -145,9 +147,10 @@ int main(void) {
   if (counter.fail_count == 0 && counter.err_count == 0) {
     printf("%s All passed!%s\n", SUCCESS_CLR, RESET_CLR);
   }
-  printf("Passed: %s%d %s %s, Failure: %s%d %s %s, Error: %s%d %s %s\n",
+  printf("Tests:= Passed: %s%d %s %s, Failure: %s%d %s %s, Error: %s%d %s%s, "
+         "Total: %d\n",
          SUCCESS_CLR, counter.succ_count, CHECK_MARK, RESET_CLR, FAILURE_CLR,
          counter.fail_count, CROSS_MARK, RESET_CLR, ERROR_CLR,
-         counter.err_count, WARNING_SYM, RESET_CLR);
+         counter.err_count, WARNING_SYM, RESET_CLR, counter.test_count);
   return EXIT_SUCCESS;
 }

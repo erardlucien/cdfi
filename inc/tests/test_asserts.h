@@ -23,6 +23,7 @@ typedef struct {
   int err_count;
   int fail_count;
   int succ_count;
+  int test_count;
 } assert_counter_t;
 
 typedef void (*fptr)(void);
