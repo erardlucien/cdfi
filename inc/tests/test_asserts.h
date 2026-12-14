@@ -30,18 +30,23 @@ typedef void (*fptr)(void);
 #define STRINGIFY(val) #val
 #define DSTRINGIFY(val) STRINGIFY((val))
 
-#define TST_ASSERT_EQ_INT(actual, expected, fn, index)                         \
-  assert_eq_int((int *)(actual), (int *)(expected),                            \
-                (fn == NULL ? "NULL" : #fn), (index), __LINE__)
+#define TST_ASSERT_EQ_ENUM(actual, expected, fn, index, enum_type)             \
+  assert_eq_enum((int *)(actual), (int *)(expected),                           \
+                 (fn == NULL ? "NULL" : #fn), (index), __LINE__, #enum_type)
 
-tst_assert_t assert_eq_int(int *actual, int *expected, char *fname,
-                           size_t index, int line);
+tst_assert_t assert_eq_enum(int *actual, int *expected, char *fname,
+                            size_t index, int line, char *enum_type);
 
 #define TST_ASSERT_EQ_STR(actual, expected, index)                             \
   assert_eq_str((char *)(actual), (char *)(expected), index, __LINE__)
 
 tst_assert_t assert_eq_str(char *actual, char *expected, size_t index,
                            int line);
+
+#define TST_ASSERT_EQ_INT(actual, expected, index)                             \
+  assert_eq_int((int *)(actual), (int *)(expected), index, __LINE__)
+
+tst_assert_t assert_eq_int(int *actual, int *expected, size_t index, int line);
 
 extern void count_assert(assert_counter_t *pcounter, tst_assert_t res);
 #endif // !MY_TEST_ASSERT_H_

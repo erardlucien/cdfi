@@ -20,12 +20,14 @@ typedef struct {
 typedef struct {
   invalid_t actual;
   invalid_t expected;
+  invalid_state_t expected_state;
   list_container_t container;
 } assert_invalid_t;
 
 typedef struct {
-  dir_state_t actual;
   dir_state_t expected;
+  char *to_extract;
+  const char *given_path;
 } assert_dir_t;
 
 #define VA_ARGS_TO_CLIST(...)                                                  \
@@ -46,25 +48,47 @@ typedef struct {
 
 int main(void) {
   assert_counter_t counter = {0, 0, 0};
+  tst_assert_t res = TST_ASSERT_OK;
+
+  assert_dir_t assert_dir_l[] = {
+      {DIR_OK, NULL, "/m/t"},         {DIR_INVALID, NULL, ".m/.t"},
+      {DIR_NULL_POINTER, NULL, NULL}, {DIR_INVALID, NULL, "+"},
+      {DIR_INVALID, NULL, "~"},       {DIR_INVALID, NULL, "{home, study/m}"},
+      {DIR_OK, NULL, "m/t"},          {DIR_INVALID, NULL, "m.txt"},
+      {DIR_OK, NULL, "m/to-do"},      {DIR_OK, NULL, "m/ß/Ü/a"},
+      {DIR_INVALID, NULL, "4"}};
+
+  for (size_t i = 0; i < MY_SIZEOF(assert_dir_l); ++i) {
+    dir_state_t actual = validate_dir(assert_dir_l[i].given_path);
+    res = TST_ASSERT_EQ_ENUM(&actual, &(assert_dir_l[i].expected), validate_dir,
+                             i, dir_state_t);
+    count_assert(&counter, res);
+  }
+
   assert_invalid_t invalid_list[] = {
       {{NULL, 0},
        {NULL, 0},
+       INVALID_OK,
        REGISTER_LIST("main", "main.c", "man.txt", "/home/dummy",
                      "scripts/main.js", "docs/intro")},
-      {{NULL, 0}, {VA_ARGS_TO_LIST("+"), 1}, REGISTER_LIST("+")},
+      {{NULL, 0}, {VA_ARGS_TO_LIST("+"), 1}, INVALID_OK, REGISTER_LIST("+")},
       {{NULL, 0},
        {VA_ARGS_TO_LIST("~", ".m"), 2},
+       INVALID_OK,
        REGISTER_LIST("", "duplicate/src", "main.js", "docs/intro", "~",
-                     "tutorial/index.html", ".m")}};
-
-  tst_assert_t res = TST_ASSERT_OK;
+                     "tutorial/index.html", ".m")},
+      {{NULL, 0}, {NULL, 0}, INVALID_OK, REGISTER_LIST(NULL)},
+      {{NULL, 0}, {NULL, 0}, INVALID_NULL_PTR, NULL}};
 
   for (size_t i = 0; i < LEN(invalid_list); ++i) {
-    count_invalid(&(invalid_list[i].actual), invalid_list[i].container.len,
-                  invalid_list[i].container.list);
+    invalid_state_t actual_state =
+        count_invalid(&(invalid_list[i].actual), invalid_list[i].container.len,
+                      invalid_list[i].container.list);
+    res = TST_ASSERT_EQ_ENUM(&actual_state, &(invalid_list[i].expected_state),
+                             count_invalid, i, invalid_state_t);
+    count_assert(&counter, res);
     res = TST_ASSERT_EQ_INT(&(invalid_list[i].actual.counter),
-                            &(invalid_list[i].expected.counter), count_invalid,
-                            i);
+                            &(invalid_list[i].expected.counter), i);
     count_assert(&counter, res);
   }
 
