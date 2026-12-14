@@ -35,8 +35,8 @@ typedef void (*fptr)(void);
   assert_eq_enum((int *)(actual), (int *)(expected),                           \
                  (fn == NULL ? "NULL" : #fn), (index), __LINE__, #enum_type)
 
-tst_assert_t assert_eq_enum(int *actual, int *expected, char *fname,
-                            size_t index, int line, char *enum_type);
+tst_assert_t assert_eq_enum(int *actual, int *expected, const char *fname,
+                            size_t index, int line, const char *enum_type);
 
 #define TST_ASSERT_EQ_STR(actual, expected, index)                             \
   assert_eq_str((char *)(actual), (char *)(expected), index, __LINE__)

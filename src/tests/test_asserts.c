@@ -7,8 +7,8 @@
 #include "invalid/invalid.h"
 #include "tests/test_asserts.h"
 
-tst_assert_t assert_eq_enum(int *actual, int *expected, char *fname,
-                            size_t index, int line, char *enum_type) {
+tst_assert_t assert_eq_enum(int *actual, int *expected, const char *fname,
+                            size_t index, int line, const char *enum_type) {
   if (strncmp(fname, "NULL", strlen(fname) + 1) == 0) {
     fprintf(stderr,
             "%s[ERROR] Null-Pointer in %s at line %d, at index: %zu, tested "

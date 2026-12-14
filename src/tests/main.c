@@ -1,4 +1,5 @@
 // standart library
+#include <limits.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -47,7 +48,7 @@ typedef struct {
 #define LEN(list) (sizeof(list) / sizeof(list[0]))
 
 int main(void) {
-  assert_counter_t counter = {0, 0, 0};
+  assert_counter_t counter = {0, 0, 0, 0};
   tst_assert_t res = TST_ASSERT_OK;
 
   assert_dir_t assert_dir_l[] = {
@@ -71,19 +72,24 @@ int main(void) {
        INVALID_OK,
        REGISTER_LIST("main", "main.c", "man.txt", "/home/dummy",
                      "scripts/main.js", "docs/intro")},
-      {{NULL, 0}, {VA_ARGS_TO_LIST("+"), 1}, INVALID_OK, REGISTER_LIST("+")},
       {{NULL, 0},
-       {VA_ARGS_TO_LIST("~", ".m"), 2},
+       {VA_ARGS_TO_LIST((char *)"+"), 1},
+       INVALID_OK,
+       REGISTER_LIST("+")},
+      {{NULL, 0},
+       {VA_ARGS_TO_LIST((char *)"~", (char *)".m"), 2},
        INVALID_OK,
        REGISTER_LIST("", "duplicate/src", "main.js", "docs/intro", "~",
                      "tutorial/index.html", ".m")},
       {{NULL, 0}, {NULL, 0}, INVALID_OK, REGISTER_LIST(NULL)},
-      {{NULL, 0}, {NULL, 0}, INVALID_NULL_PTR, NULL}};
+      {{NULL, 0}, {NULL, 0}, INVALID_NULL_PTR, {NULL, 0}}};
 
   for (size_t i = 0; i < LEN(invalid_list); ++i) {
-    invalid_state_t actual_state =
-        count_invalid(&(invalid_list[i].actual), invalid_list[i].container.len,
-                      invalid_list[i].container.list);
+    int len = invalid_list[i].container.len < ((size_t)INT_MAX)
+                  ? (int)invalid_list[i].container.len
+                  : -1;
+    invalid_state_t actual_state = count_invalid(
+        &(invalid_list[i].actual), len, invalid_list[i].container.list);
     res = TST_ASSERT_EQ_ENUM(&actual_state, &(invalid_list[i].expected_state),
                              count_invalid, i, invalid_state_t);
     count_assert(&counter, res);
@@ -94,7 +100,7 @@ int main(void) {
 
   for (size_t i = 0; i < LEN(invalid_list); ++i) {
     allocate_invalid(&(invalid_list[i].actual));
-    for (int j = 0; j < invalid_list[i].container.len; ++j) {
+    for (size_t j = 0; j < invalid_list[i].container.len; ++j) {
       char *dirpath = NULL;
       char *filename = NULL;
       extract_dirpath(&dirpath, invalid_list[i].container.list[j]);
