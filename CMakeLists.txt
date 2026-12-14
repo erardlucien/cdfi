@@ -14,6 +14,19 @@ target_link_libraries(${PROJECT_NAME}-test PRIVATE
   files
   invalid
   tst_asserts)
+
+option(ENABLE_ASAN "Enable AddressSanitizer" OFF)
+
+if(ENABLE_ASAN)
+  if(MSVC)
+    target_compile_options(my_app PRIVATE /fsanitize=address)
+  else()
+    # Works for GCC and Clang
+    target_compile_options(my_app PRIVATE -fsanitize=address
+        -fno-omit-frame-pointer -g)
+    target_link_options(my_app PRIVATE -fsanitize=address)
+  endif()
+endif()
 target_compile_features(${PROJECT_NAME} PRIVATE c_std_17)
 add_custom_target(run_test
     COMMAND "${CMAKE_BINARY_DIR}/bin/${PROJECT_NAME}-test"
