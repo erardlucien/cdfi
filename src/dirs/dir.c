@@ -1,4 +1,5 @@
 // standart library
+#include <stdlib.h>
 // project's header
 #include "dirs/dir.h"
 
@@ -7,6 +8,9 @@ dir_state_t validate_dir(const char *dirpath) { return DIR_OK; }
 dir_state_t create_dir(const char *dpath) { return DIR_OK; }
 
 dir_state_t extract_dirpath(char **dirpath, const char *filepath) {
+  if (filepath == NULL) {
+    return DIR_NULL_POINTER;
+  }
   return DIR_OK;
 }
 

@@ -81,13 +81,17 @@ int main(void) {
        INVALID_OK,
        REGISTER_LIST("", "duplicate/src", "main.js", "docs/intro", "~",
                      "tutorial/index.html", ".m")},
-      {{NULL, 0}, {NULL, 0}, INVALID_OK, REGISTER_LIST(NULL)},
-      {{NULL, 0}, {NULL, 0}, INVALID_NULL_PTR, {NULL, 0}}};
+      {{NULL, 0}, {NULL, 0}, INVALID_COUNT, REGISTER_LIST(NULL)},
+      {{NULL, 0}, {NULL, 0}, INVALID_NULL_PTR, {NULL, 0}},
+      {{NULL, 0},
+       {NULL, 0},
+       INVALID_COUNT,
+       REGISTER_LIST("m", "log.txt", NULL, "index.html")}};
 
   for (size_t i = 0; i < LEN(invalid_list); ++i) {
     int len = invalid_list[i].container.len < ((size_t)INT_MAX)
                   ? (int)invalid_list[i].container.len
-                  : -1;
+                  : 0;
     invalid_state_t actual_state = count_invalid(
         &(invalid_list[i].actual), len, invalid_list[i].container.list);
     res = TST_ASSERT_EQ_ENUM(&actual_state, &(invalid_list[i].expected_state),
